@@ -35,20 +35,6 @@ class Launchdaemons_controller extends Module_controller
         // Sanitize input - fix regex pattern
         $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
         
-        // Whitelist allowed columns to prevent column injection
-        $allowed_columns = [
-            'name', 'label', 'program', 'program_arguments', 'run_at_load', 
-            'keep_alive', 'on_demand', 'start_on_mount', 'watch_paths', 
-            'queue_directories', 'start_interval', 'start_calendar_interval',
-            'machine_services', 'launch_only_once'
-        ];
-        
-        if (empty($column) || !in_array($column, $allowed_columns)) {
-            jsonView([]);
-            return;
-        }
-
-        // Safe to use column name since it's whitelisted
         $sql = "SELECT COUNT(CASE WHEN `$column` <> '' AND `$column` IS NOT NULL THEN 1 END) AS count, `$column` 
                 FROM launchdaemons
                 LEFT JOIN reportdata USING (serial_number)
