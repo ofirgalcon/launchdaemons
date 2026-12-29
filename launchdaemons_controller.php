@@ -55,19 +55,15 @@ class Launchdaemons_controller extends Module_controller
     **/
     public function get_tab_data($serial_number = '')
     {
-        // Sanitize input - fix regex pattern and validate
-        $serial_number = preg_replace("/[^A-Za-z0-9_\-]+/", '', $serial_number);
-        
-        if (empty($serial_number)) {
-            jsonView([]);
-            return;
-        }
+        // Remove non-serial number characters
+        $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
 
-        // Use parameterized query to prevent SQL injection
         $sql = "SELECT *
                 FROM launchdaemons 
-                WHERE serial_number = ?";
-        
+                LEFT JOIN reportdata USING (serial_number)
+                ".get_machine_group_filter()."
+                AND serial_number = ?";
+
         $queryobj = new Launchdaemons_model;
         jsonView($queryobj->query($sql, [$serial_number]));
     }

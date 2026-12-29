@@ -1,7 +1,6 @@
 <div id="launchdaemons-tab"></div>
 
-<h2><span data-i18n="launchdaemons.launchdaemons"></span></h2>
-<div style="clear: both"></div>
+<h2 data-i18n="launchdaemons.launchdaemons"></h2>
 
 <!-- Sub-tabs for Launch Daemons and Launch Agents -->
 <div id="launchdaemons-tab-content">
