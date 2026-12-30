@@ -74,7 +74,10 @@
     "hardresourcelimitsmemorylock": "Hard Resource Limits Memory Lock",
     "hardresourcelimitsnumberoffiles": "Hard Resource Limits Number of Files",
     "hardresourcelimitsnumberofprocesses": "Hard Resource Limits Number of Processes",
-    "hardresourcelimitsresidentsetsize": "Hard Resource Limits Resident Set Size",   
+    "hardresourcelimitsresidentsetsize": "Hard Resource Limits Resident Set Size",
     "hardresourcelimitsstack": "Hard Resource Limits Stack",
-    "view_button": " View "
+    "view_button": " View ",
+    "tooltips": {
+        "label": "Launch daemon label distribution. daemon label and count."
+    }
 }
